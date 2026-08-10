@@ -1,13 +1,11 @@
 class VotesController < ApplicationController
   skip_before_action :verify_authenticity_token, raise: false
+  include Authenticatable
 
   def create
-    # Temporary fallback user_id until Clerk middleware is enabled
-    user_id = request.headers["X-User-Id"] || params[:user_id] || "test_user_1"
-
     command = Voting::CastVote.new(
       event_id: params[:event_id],
-      user_id: user_id,
+      user_id: current_user_id,
       vote_type: params[:vote_type]
     )
 
