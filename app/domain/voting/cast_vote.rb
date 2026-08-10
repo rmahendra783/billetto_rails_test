@@ -1,4 +1,3 @@
-# app/domain/voting/cast_vote.rb
 require_relative "events"
 
 module Voting

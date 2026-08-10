@@ -1,4 +1,3 @@
-# spec/domain/voting/cast_vote_spec.rb
 require 'rails_helper'
 
 RSpec.describe Voting::CastVote do
