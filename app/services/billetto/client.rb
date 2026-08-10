@@ -1,4 +1,3 @@
-# app/services/billetto/client.rb
 module Billetto
   class Client
     API_URL = "https://billetto.co.uk/api/v3/public/events".freeze

@@ -1,4 +1,3 @@
-# config/initializers/rails_event_store.rb
 require "rails_event_store"
 require "aggregate_root"
 require "arkency/command_bus"

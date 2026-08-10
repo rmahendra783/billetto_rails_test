@@ -1,4 +1,3 @@
-# spec/requests/events_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Events API", type: :request do
