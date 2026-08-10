@@ -6,7 +6,7 @@ module Voting
     }.freeze
 
     def stream_names
-      ["Event$#{data.fetch(:event_id)}", "User$#{data.fetch(:user_id)}"]
+      [ "Event$#{data.fetch(:event_id)}", "User$#{data.fetch(:user_id)}" ]
     end
   end
 
@@ -17,7 +17,7 @@ module Voting
     }.freeze
 
     def stream_names
-      ["Event$#{data.fetch(:event_id)}", "User$#{data.fetch(:user_id)}"]
+      [ "Event$#{data.fetch(:event_id)}", "User$#{data.fetch(:user_id)}" ]
     end
   end
 end

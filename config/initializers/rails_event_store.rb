@@ -13,5 +13,5 @@ Rails.configuration.to_prepare do
 
   # Register projector to subscribe to Voting events
   projector = Voting::VoteCounterProjector.new
-  event_store.subscribe(projector, to: [Voting::EventUpvoted, Voting::EventDownvoted])
+  event_store.subscribe(projector, to: [ Voting::EventUpvoted, Voting::EventDownvoted ])
 end

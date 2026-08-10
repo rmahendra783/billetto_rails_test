@@ -8,7 +8,7 @@ class EventsController < ApplicationController
     render json: {
       status: "success",
       count: @events.count,
-      data: @events.as_json(only: [:id, :external_id, :title, :description, :starts_at, :image_url, :upvotes_count, :downvotes_count])
+      data: @events.as_json(only: [ :id, :external_id, :title, :description, :starts_at, :image_url, :upvotes_count, :downvotes_count ])
     }, status: :ok
 
     rescue Billetto::Client::ApiError => e
@@ -20,9 +20,9 @@ class EventsController < ApplicationController
 
     render json: {
       status: "success",
-      data: @event.as_json(only: [:id, :external_id, :title, :description, :starts_at, :image_url, :upvotes_count, :downvotes_count])
+      data: @event.as_json(only: [ :id, :external_id, :title, :description, :starts_at, :image_url, :upvotes_count, :downvotes_count ])
     }, status: :ok
-    
+
     rescue ActiveRecord::RecordNotFound
       render json: { status: "error", message: "Event not found" }, status: :not_found
   end

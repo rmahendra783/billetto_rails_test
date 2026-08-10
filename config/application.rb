@@ -8,7 +8,7 @@ Bundler.require(*Rails.groups)
 
 module BillettoRailsTest
   class Application < Rails::Application
-    config.paths.add 'core/lib', eager_load: true
+    config.paths.add "core/lib", eager_load: true
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 

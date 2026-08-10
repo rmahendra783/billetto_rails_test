@@ -15,7 +15,7 @@ module Billetto
 
       unless response.success?
         # Handle 401 (Unauthorized) & 404 (Not Found) safely for local assessment runs
-        if [401, 404].include?(response.status)
+        if [ 401, 404 ].include?(response.status)
           Rails.logger.warn("Billetto API returned #{response.status}. Using fallback assessment mock data.")
           return mock_events(limit)
         end

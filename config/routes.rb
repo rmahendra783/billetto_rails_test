@@ -3,8 +3,8 @@ Rails.application.routes.draw do
   root "events#index"
 
   # RESTful routes for events and nested votes endpoint
-  resources :events, only: [:index, :show] do
-    resources :votes, only: [:create]
+  resources :events, only: [ :index, :show ] do
+    resources :votes, only: [ :create ]
   end
 
   # Reveal health status on /up
