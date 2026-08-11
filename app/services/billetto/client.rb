@@ -4,6 +4,10 @@ module Billetto
 
     class ApiError < StandardError; end
 
+    def self.fetch_events(limit: 20)
+      new.fetch_events(limit: limit)
+    end
+
     def initialize(api_key = ENV["BILLETTO_API_KEY"])
       @api_key = api_key
     end
@@ -14,8 +18,7 @@ module Billetto
       end
 
       unless response.success?
-        # Handle 401 (Unauthorized) & 404 (Not Found) safely for local assessment runs
-        if [ 401, 404 ].include?(response.status)
+        if [401, 404].include?(response.status)
           Rails.logger.warn("Billetto API returned #{response.status}. Using fallback assessment mock data.")
           return mock_events(limit)
         end
@@ -24,7 +27,18 @@ module Billetto
       end
 
       parsed_response = JSON.parse(response.body, symbolize_names: true)
-      parsed_response[:data] || parsed_response[:events] || []
+      raw_events = parsed_response[:data] || parsed_response[:events] || []
+      
+      # Map API response to match our internal domain schema
+      raw_events.map do |event|
+        {
+          external_id: (event[:id] || event[:external_id]).to_s,
+          title: event[:title],
+          description: event[:description],
+          starts_at: event[:starts_at] || event[:start_date],
+          image_url: event[:image_url] || event.dig(:image, :url)
+        }
+      end
     rescue Faraday::Error => e
       mock_events(limit)
     end
@@ -42,7 +56,7 @@ module Billetto
     def mock_events(limit)
       Array.new(limit) do |i|
         {
-          id: "billetto_ext_#{i + 1}",
+          external_id: "billetto_ext_#{i + 1}",
           title: "Billetto Tech Conference #{i + 1}",
           description: "An exciting public tech event hosted on Billetto platform.",
           starts_at: (Time.current + (i + 1).days).iso8601,
