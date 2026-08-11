@@ -18,7 +18,7 @@ module Billetto
       end
 
       unless response.success?
-        if [401, 404].include?(response.status)
+        if [ 401, 404 ].include?(response.status)
           Rails.logger.warn("Billetto API returned #{response.status}. Using fallback assessment mock data.")
           return mock_events(limit)
         end
@@ -28,7 +28,7 @@ module Billetto
 
       parsed_response = JSON.parse(response.body, symbolize_names: true)
       raw_events = parsed_response[:data] || parsed_response[:events] || []
-      
+
       # Map API response to match our internal domain schema
       raw_events.map do |event|
         {
