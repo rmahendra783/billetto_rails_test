@@ -62,7 +62,7 @@ end
 
 # Rails Event Store for Event-Driven Architecture
 # Rails Event Store (Latest Version)
-gem "rails_event_store", "~> 2.15"
+gem "rails_event_store", "~> 2.19"
 gem "rails_event_store_active_record", "~> 2.15"
 
 # External API connection handling
